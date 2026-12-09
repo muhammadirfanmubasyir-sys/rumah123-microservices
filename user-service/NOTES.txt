@@ -1,0 +1,14 @@
+psql -h localhost -p 5433 -U your_username -d your_database
+-------------------------------------------------------------------
+C:\Users\LENOVO L13 YOGA>netstat -ano | findstr :8080
+  TCP    0.0.0.0:8080           0.0.0.0:0              LISTENING       18600
+  TCP    [::]:8080              [::]:0                 LISTENING       18600
+  TCP    [::1]:8080             [::1]:52783            TIME_WAIT       0
+
+C:\Users\LENOVO L13 YOGA>taskkill /PID 18600 /F
+SUCCESS: The process with PID 18600 has been terminated.
+----------------------------------------------------------------------
+Note: Integer max is ~2.1×10⁹ — it physically cannot hold microsecond timestamps (~10¹⁵).
+Fixing this requires Integer → Long across entity + DTO + service,
+plus widening the Postgres columns (ddl-auto=update won't alter existing column types —
+ dev DBs need recreating or an ALTER ... TYPE bigint).
