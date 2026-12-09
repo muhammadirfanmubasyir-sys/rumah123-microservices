@@ -1,5 +1,5 @@
 services:
-  postgres-listing:
+  postgres-user:
     container_name: postgres-user
     image: postgres
     pull_policy: missing
