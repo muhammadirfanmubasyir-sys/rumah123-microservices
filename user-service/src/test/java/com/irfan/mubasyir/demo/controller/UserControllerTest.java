@@ -1,6 +1,5 @@
 package com.irfan.mubasyir.demo.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.irfan.mubasyir.demo.dto.CreateUserResponse;
 import com.irfan.mubasyir.demo.dto.UserDto;
 import com.irfan.mubasyir.demo.dto.UserRequest;
@@ -37,7 +36,6 @@ public class UserControllerTest {
     @InjectMocks
     private UserController userController;
 
-    private ObjectMapper objectMapper;
     private UserRequest userRequest;
     private UserDto userDto;
     private CreateUserResponse expectedResponse;
@@ -48,7 +46,6 @@ public class UserControllerTest {
     @BeforeEach
     void setUp() {
         mockMvc = MockMvcBuilders.standaloneSetup(userController).build();
-        objectMapper = new ObjectMapper();
 
         userRequest = UserRequest.builder()
                 .name(userName)
@@ -72,8 +69,6 @@ public class UserControllerTest {
     void testCreateUserSuccess() throws Exception {
         when(userService.createUser(any(UserRequest.class)))
                 .thenReturn(expectedResponse);
-
-        String jsonRequest = objectMapper.writeValueAsString(userRequest);
 
         mockMvc.perform(post("/users")
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED_VALUE)

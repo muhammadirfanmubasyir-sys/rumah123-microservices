@@ -15,8 +15,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 
-import java.math.BigDecimal;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
@@ -24,7 +22,7 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
-@DisplayName("Order Service Unit Tests")
+@DisplayName("User Service Unit Tests")
 public class UserServiceTest {
     @Mock
     private UserRepository userRepository;
@@ -40,7 +38,7 @@ public class UserServiceTest {
     @BeforeEach
     void setUp() {
         String userName = "Muhammad Irfan Mubasyir";
-        int saikiInMS = 1796802151;
+        Integer saikiInMS = 1796802151;
 
         userRequest = UserRequest.builder()
                 .name(userName)
