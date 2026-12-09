@@ -75,7 +75,7 @@ public class ListingServiceTest {
     }
 
     @Test
-    @DisplayName("Should successfully create a new user")
+    @DisplayName("Should successfully create a new listing")
     void testCreateListingSuccess() {
         when(listingRepository.save(any(Listing.class))).thenReturn(savedListing);
 
