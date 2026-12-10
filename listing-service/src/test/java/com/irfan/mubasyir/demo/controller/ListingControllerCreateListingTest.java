@@ -1,7 +1,5 @@
 package com.irfan.mubasyir.demo.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import com.irfan.mubasyir.demo.dto.CreateListingResponse;
 import com.irfan.mubasyir.demo.dto.ListingDto;
 import com.irfan.mubasyir.demo.dto.ListingRequest;
@@ -28,8 +26,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @ExtendWith(MockitoExtension.class)
-@DisplayName("Listing Controller Unit Tests")
-public class ListingControllerTest {
+@DisplayName("Listing Controller CreateListing Unit Tests")
+public class ListingControllerCreateListingTest {
 
     private MockMvc mockMvc;
 

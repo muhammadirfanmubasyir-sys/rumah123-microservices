@@ -24,8 +24,8 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
-@DisplayName("Listing Service Unit Tests")
-public class ListingServiceTest {
+@DisplayName("Listing Service CreateListing Unit Tests")
+public class ListingServiceCreateListingTest {
     @Mock
     private ListingRepository listingRepository;
 

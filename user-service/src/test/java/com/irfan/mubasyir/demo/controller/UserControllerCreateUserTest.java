@@ -26,7 +26,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("User Controller Unit Tests")
-public class UserControllerTest {
+public class UserControllerCreateUserTest {
 
     private MockMvc mockMvc;
 

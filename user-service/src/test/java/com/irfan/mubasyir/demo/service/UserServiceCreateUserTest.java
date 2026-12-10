@@ -22,8 +22,8 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
-@DisplayName("User Service Unit Tests")
-public class UserServiceTest {
+@DisplayName("User Service CreateUser Unit Tests")
+public class UserServiceCreateUserTest {
     @Mock
     private UserRepository userRepository;
 
