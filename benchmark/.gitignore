@@ -1,0 +1,6 @@
+target/
+results/
+*.jtl
+*.log
+*.json
+!package.json
