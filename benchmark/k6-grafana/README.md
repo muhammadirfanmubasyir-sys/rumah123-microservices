@@ -14,28 +14,27 @@ k6 (Grafana) scripts — lightweight, scriptable load tests with a clean termina
 
 | Script | Endpoint | Target VUs |
 |---|---|---|
-| `read-listings.js` | `GET /api/listings` | 10 |
-| `read-users.js` | `GET /api/users` | 10 |
-| `create-listing.js` | `POST /api/listings` | 5 |
-| `create-user.js` | `POST /api/users` | 5 |
+| `read-listings.js` | `GET /api/listings` | **100** |
+| `read-users.js` | `GET /api/users` | **100** |
+| `create-listing.js` | `POST /api/listings` | **100** |
+| `create-user.js` | `POST /api/users` | **100** |
 
-Load shape: 10 s ramp-up → 60 s steady → 10 s ramp-down (`options.stages`).
+Load shape: 10 s ramp-up → **60 s** steady → 10 s ramp-down (`options.stages`).
 
 ## Run
 
-From ``:
+From `benchmark/k6-grafana/` (results land in `result/`):
 
-```bash
-k6 run read-listings.js
-k6 run read-users.js
-k6 run create-listing.js
-k6 run create-user.js
+```powershell
+foreach ($s in 'read-listings','read-users','create-listing','create-user') {
+  k6 run --summary-export="result\$s.json" "$s.js" 2>&1 | Tee-Object -FilePath "result\$s.txt"
+}
 ```
 
-Custom base URL and exported JSON results:
+Or a single script:
 
 ```bash
-k6 run --env BASE_URL=http://localhost:8888 --summary-export=results-read-listings.json read-listings.js
+k6 run --summary-export=result/read-listings.json read-listings.js
 ```
 
 ## Where to find latency & throughput

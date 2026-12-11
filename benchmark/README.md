@@ -13,10 +13,10 @@ Each folder has its own `README.md` with install + run instructions and where to
 
 ## 1. Start the stack (required for all tools)
 
-From the repository root:
+From the repository root (Docker runs from **WSL** on this machine):
 
 ```bash
-docker compose up -d
+wsl -e bash -c "cd /mnt/d/PROJECTS/rumah123-microservices && docker compose up -d"
 ```
 
 Wait ~30–60 seconds for Eureka registration, then verify the gateway is up:
@@ -37,12 +37,24 @@ All benchmarks target the **API gateway** (`http://localhost:8888`) — the publ
 
 All tools are pre-configured with the same profile so results are comparable:
 
-| Scenario | Virtual users | Shape |
+| Scenario | Concurrency | Shape |
 |---|---|---|
-| Read (`GET /api/listings`, `GET /api/users`) | 10 | 10 s ramp-up → 60 s steady → 10 s ramp-down |
-| Write (`POST /api/listings`) | 5 | 10 s ramp-up → 60 s steady → 10 s ramp-down |
+| Read (`GET /api/listings`, `GET /api/users`) | **100** | 10 s ramp-up → **60 s** steady → 10 s ramp-down |
+| Write (`POST /api/listings`, `POST /api/users`) | **100** | 10 s ramp-up → **60 s** steady → 10 s ramp-down |
+| ab (fixed-count mode) | **100** | **1000 requests** per endpoint (ab has no duration mode) |
 
-Adjust concurrency/duration per tool in its README (all expose a knob).
+Each benchmark type writes its output into a `result/` folder next to the script:
+
+```
+benchmark/
+├── gatling/result/          # console logs + copied HTML reports
+├── k6-grafana/result/       # *.txt summaries + *.json (--summary-export)
+├── jmeter/result/           # results.jtl + HTML report/ + console log
+└── cli-hey-wrk-ab/
+    ├── hey/result/          # hey-*.txt
+    ├── ab/result/           # ab-*.txt
+    └── wrk/result/          # wrk-*.txt
+```
 
 ## 3. How to read latency & throughput (summary)
 

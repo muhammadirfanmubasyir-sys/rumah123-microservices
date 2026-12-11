@@ -11,7 +11,7 @@ A single `.jmx` plan that runs a mixed workload (2 reads + 1 write per iteration
 
 ## What the plan does
 
-- **10 virtual users**, 10 s ramp-up, runs for **90 s** (`ThreadGroup.duration`), 1 s think time between requests
+- **100 virtual users**, 10 s ramp-up, runs for **60 s** (`ThreadGroup.duration`), 1 s think time between requests
 - Each iteration executes, in order:
   1. `GET /api/listings?page_num=1&page_size=10`
   2. `GET /api/users?page_num=1&page_size=10`
@@ -22,7 +22,7 @@ A single `.jmx` plan that runs a mixed workload (2 reads + 1 write per iteration
 
 ```bash
 cd benchmark/jmeter
-jmeter -n -t rumah123-benchmark.jmx -l results/results.jtl -e -o results/report
+jmeter -n -t rumah123-benchmark.jmx -l result/results.jtl -e -o result/report
 ```
 
 - `-n` non-GUI, `-l` raw sample log, `-e -o` generate the HTML report (folder must not exist/be empty)
@@ -30,14 +30,14 @@ jmeter -n -t rumah123-benchmark.jmx -l results/results.jtl -e -o results/report
 Windows (PowerShell):
 
 ```powershell
-jmeter -n -t .\rumah123-benchmark.jmx -l .\results\results.jtl -e -o .\results\report
+jmeter -n -t .\rumah123-benchmark.jmx -l .\result\results.jtl -e -o .\result\report
 ```
 
-Then open `results/report/index.html` in a browser.
+Then open `result/report/index.html` in a browser. Raw samples: `result/results.jtl`.
 
 ## Where to find latency & throughput
 
-In the HTML report (`results/report/index.html`):
+In the HTML report (`result/report/index.html`):
 
 - **Latency** →
   - *Apdex & Statistics* table: **Median, 90th, 95th, 99th percentile** columns (ms), plus Average/Min/Max — filtered per sampler label (`GET /api/listings`, `GET /api/users`, `POST /api/listings`)
@@ -47,7 +47,7 @@ In the HTML report (`results/report/index.html`):
   - *Over Time → Throughput* chart (requests per second over the test)
 - **Errors** → *Errors* section / `%` column in statistics (should be 0 for reads; watch `POST` if the DB fills up)
 
-Without the HTML report, open the same numbers via **Analysis** of `results/results.jtl`, or run with GUI and add a *Summary Report* listener (already in the plan).
+Without the HTML report, open the same numbers via **Analysis** of `result/results.jtl`, or run with GUI and add a *Summary Report* listener (already in the plan).
 
 ## Tuning
 

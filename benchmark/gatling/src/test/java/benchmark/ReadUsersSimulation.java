@@ -24,9 +24,9 @@ public class ReadUsersSimulation extends Simulation {
 
     {
         setUp(scn.injectClosed(
-                rampConcurrentUsers(0).to(10).during(Duration.ofSeconds(10)),
-                constantConcurrentUsers(10).during(Duration.ofSeconds(60)),
-                rampConcurrentUsers(10).to(0).during(Duration.ofSeconds(10))
+                rampConcurrentUsers(0).to(100).during(Duration.ofSeconds(10)),
+                constantConcurrentUsers(100).during(Duration.ofSeconds(60)),
+                rampConcurrentUsers(100).to(0).during(Duration.ofSeconds(10))
         )).protocols(httpProtocol);
     }
 }

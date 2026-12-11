@@ -10,8 +10,8 @@ const params = {
 
 export const options = {
   stages: [
-    { duration: '10s', target: 5 },
-    { duration: '60s', target: 5 },
+    { duration: '10s', target: 100 },
+    { duration: '60s', target: 100 },
     { duration: '10s', target: 0 },
   ],
   thresholds: {

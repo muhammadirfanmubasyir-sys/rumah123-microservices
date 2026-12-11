@@ -26,9 +26,9 @@ public class CreateListingSimulation extends Simulation {
 
     {
         setUp(scn.injectClosed(
-                rampConcurrentUsers(0).to(5).during(Duration.ofSeconds(10)),
-                constantConcurrentUsers(5).during(Duration.ofSeconds(60)),
-                rampConcurrentUsers(5).to(0).during(Duration.ofSeconds(10))
+                rampConcurrentUsers(0).to(100).during(Duration.ofSeconds(10)),
+                constantConcurrentUsers(100).during(Duration.ofSeconds(60)),
+                rampConcurrentUsers(100).to(0).during(Duration.ofSeconds(10))
         )).protocols(httpProtocol);
     }
 }

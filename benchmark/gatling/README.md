@@ -9,25 +9,30 @@ Code-as-test simulations written in the **Gatling Java DSL**, run via Maven. Pro
 
 ## Files
 
-| Simulation | Endpoint | Virtual users |
+| Simulation | Endpoint | Concurrent users |
 |---|---|---|
-| `ReadListingsSimulation` | `GET /api/listings` | 10 |
-| `ReadUsersSimulation` | `GET /api/users` | 10 |
-| `CreateListingSimulation` | `POST /api/listings` | 5 |
+| `ReadListingsSimulation` | `GET /api/listings` | **100** |
+| `ReadUsersSimulation` | `GET /api/users` | **100** |
+| `CreateListingSimulation` | `POST /api/listings` | **100** |
 
-Load shape for each: 10 s ramp-up → 60 s steady → 10 s ramp-down (edit the `injectOpen(...)` block to change it).
+Load shape for each: 10 s ramp-up → **60 s** steady → 10 s ramp-down (edit the `injectClosed(...)` block to change it).
 
 ## Run
 
-From `benchmark/gatling/`:
+From `benchmark/gatling/` (console output + HTML report copied into `result/`):
+
+```powershell
+foreach ($sim in 'benchmark.ReadListingsSimulation','benchmark.ReadUsersSimulation','benchmark.CreateListingSimulation') {
+  mvn gatling:test "-Dgatling.simulationClass=$sim" 2>&1 | Tee-Object -FilePath "result\$sim.txt"
+  $latest = Get-ChildItem target\gatling -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+  Copy-Item $latest.FullName "result\$($sim.Split('.')[1])" -Recurse -Force
+}
+```
+
+Single simulation:
 
 ```bash
-# run one simulation (required: there are 3, so always pick one)
 mvn gatling:test -Dgatling.simulationClass=benchmark.ReadListingsSimulation
-
-mvn gatling:test -Dgatling.simulationClass=benchmark.ReadUsersSimulation
-
-mvn gatling:test -Dgatling.simulationClass=benchmark.CreateListingSimulation
 ```
 
 Without `-Dgatling.simulationClass`, Maven runs in interactive mode and prompts you to choose.

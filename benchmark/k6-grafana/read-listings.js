@@ -5,8 +5,8 @@ const BASE_URL = __ENV.BASE_URL || 'http://localhost:8888';
 
 export const options = {
   stages: [
-    { duration: '10s', target: 10 },
-    { duration: '60s', target: 10 },
+    { duration: '10s', target: 100 },
+    { duration: '60s', target: 100 },
     { duration: '10s', target: 0 },
   ],
   thresholds: {
